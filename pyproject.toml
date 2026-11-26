@@ -1,15 +1,15 @@
 [build-system]
 requires = ['setuptools', 'wheel']
-build-backend = "setuptools.build_meta"
+build-backend = 'setuptools.build_meta'
 
 [project]
-name='pyut2xml'
-dynamic = ["version"]
-description = 'Pyut compressor and decompressor'
-readme = "README.md"
+name='diagramzlib'
+dynamic = ['version']
+description = 'Diagram XML compressor and decompressor for Pyut and umldiagrammer'
+readme = 'README.md'
 authors = [{name = 'Humberto A. Sanchez II', email = 'Humberto.A.Sanchez.II@gmail.com'}]
 maintainers = [{name = 'Humberto A. Sanchez II', email = 'Humberto.A.Sanchez.II@gmail.com'}]
-keywords = ['git', 'issue management', 'markdown', 'python']
+keywords = ['git', 'issue management', 'markdown', 'python', 'zlib', 'diagram', 'xml']
 license = 'AGPL-1.0-or-later'
 
 dependencies = [
@@ -26,26 +26,24 @@ test = [
 ]
 
 deploy = [
-    "wheel==0.45.1",
-    "setuptools==75.7.0",
-    "twine==6.0.1",
-    "build==1.2.2.post1",
-    "pkginfo==1.12.1.2"
+    'wheel==0.45.1',
+    'setuptools==75.7.0',
+    'twine==6.0.1',
+    'build==1.2.2.post1',
+    'pkginfo==1.12.1.2'
 ]
 
 [project.urls]
-Repository = 'https://github.com/hasii2011/pyut2xml'
+Repository = 'https://github.com/hasii2011/diagramzlib'
 
 [tool.setuptools.packages.find]
 where = ['src']
 
 [tool.setuptools.package-data]
-'pyut2xml.resources' = ['loggingConfiguration.json']
+'diagramzlib.resources' = ['loggingConfiguration.json']
 
 [tool.setuptools.dynamic]
-version = {attr = 'pyut2xml.__version__'}
+version = {attr = 'diagramzlib.__version__'}
 
 [project.scripts]
-
-pyut2xml = "pyut2xml.pyut2xml:commandHandler"
-xml2pyut = "pyut2xml.xml2pyut:commandHandler"
+diagramzlib = 'diagramzlib.cli:cli'

@@ -1,58 +1,75 @@
-[![CircleCI](https://dl.circleci.com/status-badge/img/gh/hasii2011/pyut2xml/tree/master.svg?style=shield)](https://dl.circleci.com/status-badge/redirect/gh/hasii2011/pyut2xml/tree/master)
-[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://GitHub.com/Naereen/StrapDown.js/graphs/commit-activity)
+[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/hasii2011/diagramzlib/graphs/commit-activity)
+[![CI](https://github.com/hasii2011/diagramzlib/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/hasii2011/diagramzlib/actions/workflows/ci.yml)
+[![PyPI version](https://badge.fury.io/py/diagramzlib.svg)](https://badge.fury.io/py/diagramzlib)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+[![Made with Python](https://img.shields.io/badge/Made%20with-Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![GitHub Copilot: No](https://img.shields.io/badge/GitHub_Copilot-No-red?logo=github&style=flat-square)](https://github.com/hasii2011/code-ally-basic/wiki/GitHub-Copilot)
 
 
 # Introduction
 
-A simple python console script to let me convert [Pyut](https://github.com/hasii2011/PyUt) files to XML.
+A python console script and library to compress and decompress XML files usable by [Pyut](https://github.com/hasii2011/PyUt) (`.put`) and [umldiagrammer](https://github.com/hasii2011/umldiagrammer) (`.udt`) projects.
 
 # Overview
 
-The basic command structure is:
+`diagramzlib` provides a unified command line interface with subcommands to compress and decompress diagram files.
 
 ```
-Usage: pyut2xml [OPTIONS]
+Usage: diagramzlib [OPTIONS] COMMAND [ARGS]...
+
+  Diagram XML compressor and decompressor CLI for Pyut and umldiagrammer.
 
 Options:
-  --version               Show the version and exit.
-  -i, --input-file TEXT   The input .put file to decompress.  [required]
-  -o, --output-file TEXT  The output xml file.
-  --help                  Show this message and exit.
+  --version  Show the version and exit.
+  --help     Show this message and exit.
+
+Commands:
+  compress    Compress an XML file into a .put or .udt diagram file.
+  decompress  Decompress a .put or .udt diagram file to XML.
 ```
 
-By default, pyut2xml assumes that the input file has a `.put` suffix and the output file has a `.xml` suffix. 
+### Decompressing
 
-However, pyut2xml is flexible and can deduce file names and suffixes.  The best option is if you do not specify the output file.  Then, pyut2xml deduces that the output file is the same as the input file name with the .xml suffix.  For example:
+Auto-detects `.put` or `.udt` files and writes to a matching `.xml` file:
 
-```pyut2xml -i TestFileV10.put```
+```bash
+diagramzlib decompress -i TestFileV10.put
+```
 
-causes pyut2xml to write to a file named TestFileV10.xml
+causes `diagramzlib` to write `TestFileV10.xml`.
 
-The command line:
+Similarly:
 
-```pyut2xml -i TestFileV10 -o TestFileV10```
+```bash
+diagramzlib decompress -i EmptyDiagramsProject.udt
+```
 
-reads from TestFileV10.put and writes to TestFileV10.xml
+causes `diagramzlib` to write `EmptyDiagramsProject.xml`.
 
+You can also specify an explicit output file:
 
-Another simple example:
+```bash
+diagramzlib decompress -i EmptyDiagramsProject.udt -o CustomOutput.xml
+```
 
-```pyut2xml -i TestFileV10```
+### Compressing
 
-causes pyut2xml to reads from a file named TestFileV10.put and write to a file named TestFileV10.xml
+To compress XML back into a diagram format:
+
+```bash
+# Compresses to .put (default format):
+diagramzlib compress -i TestFileV10.xml
+
+# Compresses to .udt format:
+diagramzlib compress -i EmptyDiagramsProject.xml -f udt
+```
 
 # Installation
 
-```pip install pyut2xml```
-
+```bash
+pip install diagramzlib
+```
 
 ___
 
-Written by <a href="mailto:email@humberto.a.sanchez.ii@gmail.com?subject=Hello Humberto">Humberto A. Sanchez II</a>  (C) 2025
-
- 
-
- 
-## Note
-For all kind of problems, requests, enhancements, bug reports, etc.,
-please drop me an e-mail.
+Written by <a href="mailto:email@humberto.a.sanchez.ii@gmail.com?subject=Hello Humberto">Humberto A. Sanchez II</a>  (C) 2026
