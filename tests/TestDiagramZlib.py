@@ -52,6 +52,26 @@ class TestDiagramZlib(TestCase):
         self.assertIn('<?xml', content)
         self.assertIn('UmlProject', content)
 
+    def testRoundTripUdt(self):
+        xmlInput: str = str(self._testDataDir / 'ManyLinks.xml')
+        udtOutput: str = str(self._testDataDir / 'tempOutput.udt')
+        roundTripXml: str = str(self._testDataDir / 'tempOutput.xml')
+
+        compressor: DiagramCompressor = DiagramCompressor(inputFileName=xmlInput, outputFileName=udtOutput, targetFormat='udt')
+        compressor.compress()
+        self.assertTrue(exists(udtOutput))
+
+        decompressor: DiagramDecompressor = DiagramDecompressor(inputFileName=udtOutput, outputFileName=roundTripXml)
+        decompressor.decompress()
+        self.assertTrue(exists(roundTripXml))
+
+        with open(xmlInput, 'r') as originalFile:
+            originalText: str = originalFile.read()
+        with open(roundTripXml, 'r') as roundTripFile:
+            roundTripText: str = roundTripFile.read()
+
+        self.assertEqual(originalText, roundTripText)
+
     def testRoundTripPut(self):
         xmlInput: str = str(self._testDataDir / 'TestFileV10.xml')
         putOutput: str = str(self._testDataDir / 'tempOutput.put')
@@ -81,7 +101,16 @@ class TestDiagramZlib(TestCase):
         self.assertEqual(0, result.exit_code)
         self.assertTrue(exists(outputFile))
 
-    def testCliCompress(self):
+    def testCliCompressDefaultUdt(self):
+        runner: CliRunner = CliRunner()
+        xmlInput: str = str(self._testDataDir / 'TestFileV10.xml')
+        udtOutput: str = str(self._testDataDir / 'tempOutput.udt')
+
+        result: Result = runner.invoke(cli, ['compress', '-i', xmlInput, '-o', udtOutput])
+        self.assertEqual(0, result.exit_code)
+        self.assertTrue(exists(udtOutput))
+
+    def testCliCompressPut(self):
         runner: CliRunner = CliRunner()
         xmlInput: str = str(self._testDataDir / 'TestFileV10.xml')
         putOutput: str = str(self._testDataDir / 'tempOutput.put')

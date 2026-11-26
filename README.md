@@ -8,7 +8,7 @@
 
 # Introduction
 
-A python console script and library to compress and decompress XML files usable by [Pyut](https://github.com/hasii2011/PyUt) (`.put`) and [umldiagrammer](https://github.com/hasii2011/umldiagrammer) (`.udt`) projects.
+A python console script and library to compress and decompress XML files usable by [umldiagrammer](https://github.com/hasii2011/umldiagrammer) (`.udt`) and [Pyut](https://github.com/hasii2011/PyUt) (`.put`) projects.
 
 # Overview
 
@@ -24,27 +24,27 @@ Options:
   --help     Show this message and exit.
 
 Commands:
-  compress    Compress an XML file into a .put or .udt diagram file.
+  compress    Compress an XML file into a .udt or .put diagram file.
   decompress  Decompress a .put or .udt diagram file to XML.
 ```
 
 ### Decompressing
 
-Auto-detects `.put` or `.udt` files and writes to a matching `.xml` file:
-
-```bash
-diagramzlib decompress -i TestFileV10.put
-```
-
-causes `diagramzlib` to write `TestFileV10.xml`.
-
-Similarly:
+Auto-detects `.udt` or `.put` files and writes to a matching `.xml` file:
 
 ```bash
 diagramzlib decompress -i EmptyDiagramsProject.udt
 ```
 
 causes `diagramzlib` to write `EmptyDiagramsProject.xml`.
+
+Similarly:
+
+```bash
+diagramzlib decompress -i TestFileV10.put
+```
+
+causes `diagramzlib` to write `TestFileV10.xml`.
 
 You can also specify an explicit output file:
 
@@ -57,11 +57,11 @@ diagramzlib decompress -i EmptyDiagramsProject.udt -o CustomOutput.xml
 To compress XML back into a diagram format:
 
 ```bash
-# Compresses to .put (default format):
-diagramzlib compress -i TestFileV10.xml
+# Compresses to .udt (default format):
+diagramzlib compress -i EmptyDiagramsProject.xml
 
-# Compresses to .udt format:
-diagramzlib compress -i EmptyDiagramsProject.xml -f udt
+# Compresses to .put format:
+diagramzlib compress -i TestFileV10.xml -f put
 ```
 
 # Installation

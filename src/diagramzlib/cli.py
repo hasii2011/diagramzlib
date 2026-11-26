@@ -22,10 +22,10 @@ def decompressCommand(inputFile: str, outputFile: str | None):
     decompressor.decompress()
 
 
-@cli.command('compress', help='Compress an XML file into a .put or .udt diagram file.')
+@cli.command('compress', help='Compress an XML file into a .udt or .put diagram file.')
 @option('-i', '--input-file', 'inputFile', required=True, help='The input .xml file to compress.')
 @option('-o', '--output-file', 'outputFile', required=False, default=None, help='The output diagram file.')
-@option('-f', '--format', 'targetFormat', default='put', type=str, help='Target format: put or udt (default: put).')
+@option('-f', '--format', 'targetFormat', default='udt', type=str, help='Target format: udt or put (default: udt).')
 def compressCommand(inputFile: str, outputFile: str | None, targetFormat: str):
     compressor: DiagramCompressor = DiagramCompressor(inputFileName=inputFile, outputFileName=outputFile, targetFormat=targetFormat)
     compressor.compress()

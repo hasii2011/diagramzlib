@@ -1,14 +1,2 @@
-# Default ignored files
-/shelf/
-/workspace.xml
-.idea/
-__pycache__/
-.DS_Store
-build/
-dist/
-/pyut2xml.egg-info/
-/src/pyut2xml.egg-info/
-/pyenv-3.9.9/
-/pyenv-3.11.0/
-.python-version
-.envrc
+/src/diagramzlib.egg-info/
+/pyenv-3.13.18/

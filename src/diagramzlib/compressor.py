@@ -7,16 +7,16 @@ from click import echo as clickEcho
 from click import secho as clickSEcho
 
 INPUT_SUFFIX: str = '.xml'
-DEFAULT_OUTPUT_SUFFIX: str = '.put'
-SUPPORTED_OUTPUT_SUFFIXES: tuple[str, ...] = ('.put', '.udt')
+DEFAULT_OUTPUT_SUFFIX: str = '.udt'
+SUPPORTED_OUTPUT_SUFFIXES: tuple[str, ...] = ('.udt', '.put')
 
 
 class DiagramCompressor:
     """
-    Compresses XML files into zlib-compressed diagram files (.put, .udt).
+    Compresses XML files into zlib-compressed diagram files (.udt, .put).
     """
 
-    def __init__(self, inputFileName: str, outputFileName: str | None = None, targetFormat: str = 'put'):
+    def __init__(self, inputFileName: str, outputFileName: str | None = None, targetFormat: str = 'udt'):
         if INPUT_SUFFIX in inputFileName:
             self._inputFileName: str = inputFileName
         else:
